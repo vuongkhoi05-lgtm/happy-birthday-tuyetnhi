@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Trương Tuyết Nhi ❤️</title>
+    
+    <!-- Google Fonts & Canvas Confetti Library -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- BẦU TRỜI THIÊN HÀ (CANVAS NỀN) -->
+    <canvas id="galaxy-canvas"></canvas>
+
+    <!-- ÂM THANH -->
+    <audio id="bg-music" src="c:\Users\ADMIN\Downloads\HAPPY BIRTHDAY PIANO INSTRUMENTAL - by hsc501 - hsc501 (1).mp3" loop preload="auto"></audio>
+    <audio id="end-music" src="c:\Users\ADMIN\Downloads\Purity - Beautiful Piano Song, Relaxing BGM BigRicePiano - BigRicePiano.mp3" loop preload="auto"></audio>
+
+    <!-- 1. LOADING SCREEN -->
+    <div id="loading-screen">
+        <div class="planet-loader"></div>
+        <p class="loading-title">Preparing a special surprise...</p>
+        <div class="progress-box"><div class="progress-bar"></div></div>
+    </div>
+
+    <!-- 2. MÀN HÌNH CHÀO (HERO) -->
+    <section id="hero-section" class="section">
+        <h3 class="sub-title">🎂 Happy Birthday</h3>
+        <h1 class="main-title">Trương Tuyết Nhi</h1>
+        <p class="desc-title">Welcome to your little universe... ✨</p>
+        <button id="open-gift-btn" class="glow-btn">💖 Open My Gift</button>
+    </section>
+
+    <!-- NỘI DUNG CHÍNH (XUẤT HIỆN SAU KHI CLICK OPEN MY GIFT) -->
+    <div id="main-content" class="hidden">
+
+        <!-- 3. ĐỒNG HỒ ĐẾM NGƯỢC -->
+        <section id="countdown-section" class="section">
+            <h2 class="section-title">⏳ Countdown To Birthday</h2>
+            <div id="timer">
+                <div class="time-card"><span id="days">00</span><p>Ngày</p></div>
+                <div class="time-card"><span id="hours">00</span><p>Giờ</p></div>
+                <div class="time-card"><span id="mins">00</span><p>Phút</p></div>
+                <div class="time-card"><span id="secs">00</span><p>Giây</p></div>
+            </div>
+            <div id="birthday-celebration-text" class="hidden">
+                <h1 class="glow-text">🎉 Happy 19th Birthday 🎉</h1>
+            </div>
+        </section>
+
+        <!-- 4 & 5. TIMELINE (1 TUỔI & 19 TUỔI) -->
+        <section id="timeline-section" class="section">
+            <h2 class="section-title">🌸 Hành Trình Trưởng Thành</h2>
+            <div class="timeline-container">
+                <div class="timeline-card glass">
+                    <div class="img-wrapper">
+                        <img src="c:\Users\ADMIN\Downloads\fe3a3bc5-43ee-4375-a9a4-7a64b3446278.jpg" alt="">
+                    </div>
+                    <h3>👶 1 Tuổi</h3>
+                    <p>Ngày ấy em chỉ là một cô bé nhỏ bé, với đôi mắt trong veo và nụ cười hồn nhiên. Không ai biết rằng cô bé ấy rồi sẽ lớn lên thành một cô gái tuyệt vời như hôm nay.</p>
+                </div>
+
+                <div class="timeline-line"></div>
+
+                <div class="timeline-card glass">
+                    <div class="img-wrapper">
+                        <img src="c:\Users\ADMIN\Downloads\f6d208cd-715e-4470-9f1e-7d15618c1142.jpg" alt="19 tuổi">
+                    </div>
+                    <h3>👧 19 Tuổi</h3>
+                    <p>Mười tám năm trôi qua thật nhanh. Hôm nay em đã bước sang tuổi 19, mang theo nhiều ước mơ, nhiều hy vọng và cả một hành trình đáng tự hào. Mong nụ cười của em luôn rạng rỡ!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. LÁ THƯ GÕ CHỮ -->
+        <section id="letter-section" class="section">
+            <h2 class="section-title">💌 Bức Thư Cho Em</h2>
+            <div id="envelope-container" class="glass">
+                <button id="open-envelope-btn" class="glow-btn">📩 Nhấn để mở thư ❤️</button>
+                <div id="letter-content" class="hidden">
+                    <p id="typed-text"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. BÁNH SINH NHẬT -->
+        <section id="cake-section" class="section">
+            <h2 class="section-title">🎂 Birthday Cake</h2>
+            <div class="cake-wrapper">
+                <div id="candle-flame" class="flame"></div>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTM5x3D7xhPb6sBc3TsR5eC_ulst5dR6RQ2--G1_IkW1w&s=10" alt="Bánh sinh nhật" class="cake-img">
+            </div>
+            <button id="blow-btn" class="glow-btn">🕯 Blow the Candle</button>
+        </section>
+
+        <!-- 8. HỘP QUÀ & THÔNG ĐỆP -->
+        <section id="gift-section" class="section">
+            <h2 class="section-title">🎁 Món Quà Bí Mật</h2>
+            <div id="gift-box" class="gift-box glass">
+                <span class="gift-icon">🎁</span>
+                <p>Nhấn vào đây để mở hộp quà</p>
+            </div>
+            <div id="gift-message" class="hidden glass">
+                <h3>"Cảm ơn em vì đã nhận món quà Này." ❤️</h3>
+            </div>
+        </section>
+
+        <!-- 9. ALBUM KỶ NIỆM (MASONRY GRID) -->
+        <section id="gallery-section" class="section">
+            <h2 class="section-title">📷 Album Kỷ Niệm</h2>
+            <div class="gallery-grid">
+                <img src="c:\Users\ADMIN\Downloads\photo1.jpg.jpg" class="gallery-img">
+                <img src="c:\Users\ADMIN\Downloads\photo2.jpg.jpg" class="gallery-img">
+                <img src="c:\Users\ADMIN\Downloads\photo3.jpg.jpg" class="gallery-img">
+                <img src="c:\Users\ADMIN\Downloads\photo4.jpg.jpg" class="gallery-img">
+                <img src="c:\Users\ADMIN\Downloads\photo5.jpg.jpg" class="gallery-img">
+                <img src="c:\Users\ADMIN\Downloads\photo6.jpg.jpg" class="gallery-img">
+            </div>
+        </section>
+
+        <!-- 10. ĐIỀU ƯỚC & KẾT THÚC -->
+        <section id="wish-section" class="section">
+            <h2 class="section-title">🌠 Make A Wish</h2>
+            <button id="wish-btn" class="glow-btn">✨ Make a Wish</button>
+        </section>
+
+        <!-- ENDING OVERLAY -->
+        <div id="ending-overlay" class="hidden">
+            <div class="ending-content">
+                <p id="ending-text-1" class="typing-ending"></p>
+                <p id="ending-text-2" class="typing-ending"></p>
+                <p id="ending-text-3" class="typing-ending"></p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="js/galaxy.js"></script>
+    <script src="js/music.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
