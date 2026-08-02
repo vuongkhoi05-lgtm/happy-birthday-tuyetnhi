@@ -90,15 +90,23 @@ document.addEventListener('DOMContentLoaded', () => {
     // STEP 4: LETTER
     // =========================
     const letterText =
-`Gửi em, cô gái bước sang tuổi 19...
+**Gửi Nhi – cô gái bước sang tuổi 19.**
 
-Chúc mừng sinh nhật Trương Tuyết Nhi!
+Chúc mừng sinh nhật em!
 
-Chúc em luôn mạnh khỏe, hạnh phúc, bình an và luôn mỉm cười.
+Hôm nay em chính thức bước sang tuổi 19 – độ tuổi đẹp nhất của thanh xuân, nơi những ước mơ còn dang dở và cả một bầu trời tương lai đang rộng mở phía trước.
 
-Hy vọng tuổi 19 sẽ là một hành trình thật đẹp với thật nhiều kỷ niệm đáng nhớ.
+Từ tận đáy lòng, anh chỉ mong em luôn mạnh khỏe, bình an và mãi giữ được nụ cười trong trẻo như bây giờ. Cuộc sống sẽ có những ngày nắng đẹp, cũng sẽ có những lúc giông bão, nhưng anh hy vọng em sẽ luôn đủ mạnh mẽ để vượt qua tất cả và đủ dịu dàng để yêu thương chính mình.
 
-Chúc mừng sinh nhật! ❤️`;
+Cảm ơn em vì đã xuất hiện, để thanh xuân của ai đó có thêm một người đáng nhớ. Dù sau này mỗi người có đi trên một con đường riêng, anh vẫn mong em sẽ gặp được những điều tốt đẹp nhất, gặp đúng người biết trân trọng em và sống một cuộc đời thật hạnh phúc.
+
+Tuổi 19 chỉ đến một lần trong đời. Hãy sống hết mình, cười thật nhiều, theo đuổi những điều em yêu thích và đừng bao giờ từ bỏ ước mơ của mình.
+
+**Chúc mừng sinh nhật tuổi 19, cô gái nhỏ nhắn đáng yêu!**
+Mong rằng mỗi ngọn nến em thổi hôm nay sẽ mang theo một điều ước thành hiện thực và bình yên và hạnh phúc hơn tất cả những gì em từng mong đợi.
+
+**Sinh nhật vui vẻ nhé, Trương Tuyết Nhi!** 🎂🎉💙
+
 
     const openEnvelopeBtn = document.getElementById('open-envelope-btn');
     const letterContent = document.getElementById('letter-content');
