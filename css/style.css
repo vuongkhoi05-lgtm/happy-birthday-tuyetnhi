@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 /* ================= RESET & CƠ BẢN ================= */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body {
@@ -180,7 +180,6 @@ body {
     .gallery-grid { grid-template-columns: repeat(2, 1fr); }
     .gallery-img { height: 140px; }
     .ending-content p { font-size: 1.5rem; }
-=======
 /* ================= RESET & CƠ BẢN ================= */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body {
@@ -362,5 +361,4 @@ body {
     .gallery-grid { grid-template-columns: repeat(2, 1fr); }
     .gallery-img { height: 140px; }
     .ending-content p { font-size: 1.5rem; }
->>>>>>> 4090006e13d7069a27c1239cf18938e99233ee2c
 }
