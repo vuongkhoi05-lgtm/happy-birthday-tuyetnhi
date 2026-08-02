@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 /* ================= RESET & CƠ BẢN ================= */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body {
@@ -179,4 +180,187 @@ body {
     .gallery-grid { grid-template-columns: repeat(2, 1fr); }
     .gallery-img { height: 140px; }
     .ending-content p { font-size: 1.5rem; }
+=======
+/* ================= RESET & CƠ BẢN ================= */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #050510;
+    color: #ffffff;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+/* Background Canvas */
+#galaxy-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    z-index: -1;
+}
+
+.hidden { display: none !important; }
+
+/* Section chung */
+.section {
+    min-height: 100vh;
+    padding: 80px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+    background: linear-gradient(45deg, #ff719a, #a259ff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Glassmorphism Card Style */
+.glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* Glowing Button Style */
+.glow-btn {
+    padding: 14px 35px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(45deg, #ff4b72, #7d2ae8);
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(255, 75, 114, 0.6);
+    transition: all 0.3s ease;
+    margin-top: 20px;
+}
+.glow-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 0 30px rgba(125, 42, 232, 0.9);
+}
+
+/* ================= 1. LOADING SCREEN ================= */
+#loading-screen {
+    position: fixed;
+    inset: 0;
+    background: #03030a;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 1s ease;
+}
+.planet-loader {
+    width: 60px; height: 60px;
+    border: 4px solid rgba(255,255,255,0.1);
+    border-top: 4px solid #ff4b72;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin { 100% { transform: rotate(360deg); } }
+.loading-title { margin-top: 20px; font-size: 1rem; color: #bbb; }
+.progress-box { width: 250px; height: 6px; background: rgba(255,255,255,0.1); border-radius: 10px; margin-top: 15px; overflow: hidden; }
+.progress-bar { width: 0%; height: 100%; background: linear-gradient(90deg, #ff4b72, #a259ff); animation: loadProgress 6s forwards; }
+@keyframes loadProgress { 100% { width: 100%; } }
+
+/* ================= 3. COUNTDOWN ================= */
+#timer { display: flex; gap: 20px; }
+.time-card {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 20px; border-radius: 15px; min-width: 80px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+.time-card span { font-size: 2rem; font-weight: bold; color: #ff719a; }
+
+/* ================= 4. TIMELINE ================= */
+.timeline-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    max-width: 1000px;
+}
+.timeline-card {
+    flex: 1; min-width: 280px; padding: 25px; text-align: left;
+    transition: transform 0.3s ease;
+}
+.timeline-card:hover { transform: translateY(-10px); }
+.timeline-card img { width: 100%; height: 250px; object-fit: cover; border-radius: 12px; margin-bottom: 15px; }
+.timeline-card h3 { color: #ff719a; margin-bottom: 10px; }
+
+/* ================= 6. LETTER ================= */
+#envelope-container { max-width: 650px; width: 90%; padding: 40px; }
+#typed-text { font-family: 'Great Vibes', cursive; font-size: 1.8rem; line-height: 1.6; color: #ffe6ee; text-align: left; }
+
+/* ================= 7. CAKE ================= */
+.cake-wrapper { position: relative; display: inline-block; margin: 20px 0; }
+.cake-img { width: 220px; }
+.flame {
+    position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
+    width: 16px; height: 26px;
+    background: #ff9d00; border-radius: 50% 50% 20% 20%;
+    box-shadow: 0 0 15px #ff9d00, 0 0 30px #ff0000;
+    animation: flicker 0.1s infinite alternate;
+}
+@keyframes flicker { 0% { opacity: 0.8; transform: translateX(-50%) scale(0.9); } 100% { opacity: 1; transform: translateX(-50%) scale(1.1); } }
+
+/* ================= 8. GIFT BOX ================= */
+.gift-box { padding: 40px; cursor: pointer; transition: 0.3s; }
+.gift-icon { font-size: 4rem; display: block; animation: bounce 2s infinite; }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+/* Floating Hearts Animation */
+.floating-heart {
+    position: fixed; pointer-events: none;
+    font-size: 24px; animation: floatUp 4s linear forwards; z-index: 9999;
+}
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+}
+
+/* ================= 9. GALLERY (MASONRY) ================= */
+.gallery-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px; max-width: 900px; width: 100%;
+}
+.gallery-img { width: 100%; height: 200px; object-fit: cover; border-radius: 12px; transition: 0.3s; cursor: pointer; }
+.gallery-img:hover { transform: scale(1.05); filter: brightness(1.1); }
+
+/* ================= 10. ENDING OVERLAY ================= */
+#ending-overlay {
+    position: fixed; inset: 0; background: rgba(3, 3, 10, 0.95);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    z-index: 10000; padding: 20px;
+}
+.ending-content p { font-size: 1.5rem; color: #fff; margin: 15px 0; font-family: 'Great Vibes', cursive; font-size: 2.2rem; }
+
+/* ================= RESPONSIVE DI ĐỘNG ================= */
+@media (max-width: 768px) {
+    .section-title { font-size: 1.6rem; }
+    #timer { gap: 10px; }
+    .time-card { padding: 10px; min-width: 65px; }
+    .time-card span { font-size: 1.4rem; }
+    .timeline-container { flex-direction: column; }
+    .timeline-card { width: 100%; }
+    #envelope-container { padding: 20px; }
+    #typed-text { font-size: 1.4rem; }
+    .cake-img { width: 170px; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-img { height: 140px; }
+    .ending-content p { font-size: 1.5rem; }
+>>>>>>> 4090006e13d7069a27c1239cf18938e99233ee2c
 }
