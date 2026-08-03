@@ -4,8 +4,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // STEP 1: LOADING SCREEN
     // =========================
     setTimeout(() => {
-    const loadingScreen = document.getElementById('loading-screen');
-    const heroSection = document.getElementById("hero-section");
+   const openBtn = document.getElementById("open-gift-btn");
+const hero = document.getElementById("hero-section");
+const mainContent = document.getElementById("main-content");
 
     if (loadingScreen) {
         loadingScreen.style.opacity = "0";
@@ -223,7 +224,7 @@ Mong rằng mỗi ngọn nến em thổi hôm nay sẽ mang theo một điều �
 
 });
 
-    }//
+    }
     // =========================
     // STEP 7: ENDING
     // =========================
