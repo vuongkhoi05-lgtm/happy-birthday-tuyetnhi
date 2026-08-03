@@ -4,16 +4,22 @@ document.addEventListener('DOMContentLoaded', () => {
     // STEP 1: LOADING SCREEN
     // =========================
     setTimeout(() => {
-        const loadingScreen = document.getElementById('loading-screen');
+    const loadingScreen = document.getElementById('loading-screen');
+    const heroSection = document.getElementById("hero-section");
 
-        if (loadingScreen) {
-            loadingScreen.style.opacity = '0';
-            setTimeout(() => {
-                loadingScreen.classList.add('hidden');
-            }, 1000);
-        }
-    }, 6000);
+    if (loadingScreen) {
+        loadingScreen.style.opacity = "0";
 
+        setTimeout(() => {
+            loadingScreen.classList.add("hidden");
+
+            if (heroSection) {
+                heroSection.classList.remove("hidden");
+            }
+
+        }, 1000);
+    }
+}, 6000);
     // =========================
     // STEP 2: OPEN MY GIFT
     // =========================
@@ -89,7 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================
     // STEP 4: LETTER
     // =========================
-    const letterText =
+    const letterText = `
 **Gửi Nhi – cô gái bước sang tuổi 19.**
 
 Chúc mừng sinh nhật em!
@@ -105,7 +111,8 @@ Tuổi 19 chỉ đến một lần trong đời. Hãy sống hết mình, cườ
 **Chúc mừng sinh nhật tuổi 19, cô gái nhỏ nhắn đáng yêu!**
 Mong rằng mỗi ngọn nến em thổi hôm nay sẽ mang theo một điều ước thành hiện thực và bình yên và hạnh phúc hơn tất cả những gì em từng mong đợi.
 
-**Sinh nhật vui vẻ nhé, Trương Tuyết Nhi!** 🎂🎉💙
+**Sinh nhật vui vẻ nhé, Trương Tuyết Nhi!** 🎂🎉💙 
+`;
 
 
     const openEnvelopeBtn = document.getElementById('open-envelope-btn');
@@ -179,35 +186,42 @@ Mong rằng mỗi ngọn nến em thổi hôm nay sẽ mang theo một điều �
 
     if (giftBox) {
 
-        giftBox.addEventListener('click', () => {
+    giftBox.addEventListener('click', () => {
 
-            giftBox.classList.add('hidden');
-            giftMessage?.classList.remove('hidden');
+    giftBox.classList.add('hidden');
+    giftMessage?.classList.remove('hidden');
 
-            for (let i = 0; i < 25; i++) {
+    // Hiệu ứng trái tim
+    for (let i = 0; i < 25; i++) {
 
-                setTimeout(() => {
+        setTimeout(() => {
 
-                    const heart = document.createElement("div");
+            const heart = document.createElement("div");
 
-                    heart.className = "floating-heart";
-                    heart.innerHTML = "❤️";
-                    heart.style.left = Math.random() * 100 + "vw";
-                    heart.style.bottom = "0";
+            heart.className = "floating-heart";
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.bottom = "0";
 
-                    document.body.appendChild(heart);
+            document.body.appendChild(heart);
 
-                    setTimeout(() => {
-                        heart.remove();
-                    }, 4000);
+            setTimeout(() => {
+                heart.remove();
+            }, 4000);
 
-                }, i * 150);
-
-            }
-
-        });
+        }, i * 150);
 
     }
+
+    // Mở liên kết sau 2 giây
+    setTimeout(() => {
+        window.open(
+            "https://cinelove.me/s/80ebc615-6e06-4034-a0df-f5ea96f46a10",
+            "_blank"
+        );
+    }, 2000);
+
+});
 
     // =========================
     // STEP 7: ENDING

@@ -16,9 +16,8 @@
     <canvas id="galaxy-canvas"></canvas>
 
     <!-- ÂM THANH -->
-    <audio id="bg-music" src="c:\Users\ADMIN\Downloads\HAPPY BIRTHDAY PIANO INSTRUMENTAL - by hsc501 - hsc501 (1).mp3" loop preload="auto"></audio>
-    <audio id="end-music" src="c:\Users\ADMIN\Downloads\Purity - Beautiful Piano Song, Relaxing BGM BigRicePiano - BigRicePiano.mp3" loop preload="auto"></audio>
-
+   <audio id="bg-music" src="music.mp3" loop preload="auto"></audio>
+   <audio id="end-music" src="ending.mp3" preload="auto"></audio>
     <!-- 1. LOADING SCREEN -->
     <div id="loading-screen">
         <div class="planet-loader"></div>
@@ -27,7 +26,7 @@
     </div>
 
     <!-- 2. MÀN HÌNH CHÀO (HERO) -->
-    <section id="hero-section" class="section">
+    <section id="hero-section" class="section hidden">
         <h3 class="sub-title">🎂 Happy Birthday</h3>
         <h1 class="main-title">Trương Tuyết Nhi</h1>
         <p class="desc-title">Welcome to your little universe... ✨</p>
@@ -104,20 +103,32 @@
                 <p>Nhấn vào đây để mở hộp quà</p>
             </div>
             <div id="gift-message" class="hidden glass">
-                <h3>"Cảm ơn em vì đã nhận món quà Này." ❤️</h3>
-            </div>
+    <h3>🎁 Cảm ơn em vì đã nhận món quà này ❤️</h3>
+
+    <div id="gift-message" class="hidden glass">
+    <h3>💖 Anh còn chuẩn bị một món quà đặc biệt nữa...</h3>
+
+    <a href="https://cinelove.me/s/80ebc615-6e06-4034-a0df-f5ea96f46a10"
+       target="_blank"
+       class="glow-btn"
+       style="display:inline-block;text-decoration:none;margin-top:20px;">
+        🎁 Xem món quà đặc biệt
+    </a>
+</div>
+            </a>
+</div>
         </section>
 
         <!-- 9. ALBUM KỶ NIỆM (MASONRY GRID) -->
         <section id="gallery-section" class="section">
             <h2 class="section-title">📷 Album Kỷ Niệm</h2>
             <div class="gallery-grid">
-                <img src="c:\photo1.jpg" class="gallery-img">
-                <img src="images\photo2.jpg" class="gallery-img">
-                <img src="images\photo3.jpg" class="gallery-img">
-                <img src="images\photo4.jpg" class="gallery-img">
-                <img src="images\photo5.jpg" class="gallery-img">
-                <img src="images\photo6.jpg" class="gallery-img">
+                <img src="images/photo1.jpg" class="gallery-img">
+                <img src="images/photo2.jpg" class="gallery-img">
+                <img src="images/photo3.jpg" class="gallery-img">
+                <img src="images/photo4.jpg" class="gallery-img">
+                <img src="images/photo5.jpg" class="gallery-img">
+                <img src="images/photo6.jpg" class="gallery-img">
             </div>
         </section>
 
