@@ -1,164 +1,243 @@
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener("DOMContentLoaded", () => {
 
     // =========================
-    // STEP 1: LOADING SCREEN
+    // DOM ELEMENTS
     // =========================
+
+    const loadingScreen = document.getElementById("loading-screen");
+    const heroSection = document.getElementById("hero-section");
+    const mainContent = document.getElementById("main-content");
+
+    const openBtn = document.getElementById("open-gift-btn");
+
+    const timer = document.getElementById("timer");
+    const birthdayText = document.getElementById("birthday-celebration-text");
+
+    const days = document.getElementById("days");
+    const hours = document.getElementById("hours");
+    const mins = document.getElementById("mins");
+    const secs = document.getElementById("secs");
+
+    // =========================
+    // STEP 1
+    // LOADING
+    // =========================
+
     setTimeout(() => {
-   const openBtn = document.getElementById("open-gift-btn");
-const hero = document.getElementById("hero-section");
-const mainContent = document.getElementById("main-content");
 
-    if (loadingScreen) {
+        if (!loadingScreen) return;
+
         loadingScreen.style.opacity = "0";
 
         setTimeout(() => {
+
             loadingScreen.classList.add("hidden");
 
             if (heroSection) {
                 heroSection.classList.remove("hidden");
             }
 
-        }, 1000);
-    }
-}, 6000);
-    // =========================
-    // STEP 2: OPEN MY GIFT
-    // =========================
-    const openBtn = document.getElementById('open-gift-btn');
-    const heroSection = document.getElementById('hero-section');
-    const mainContent = document.getElementById('main-content');
+        },1000);
 
-    if (openBtn) {
-        openBtn.addEventListener('click', () => {
+    },6000);
 
-            if (typeof playMainMusic === "function") {
+    // =========================
+    // STEP 2
+    // OPEN GIFT
+    // =========================
+
+    if(openBtn){
+
+        openBtn.addEventListener("click",()=>{
+
+            if(typeof playMainMusic==="function"){
                 playMainMusic();
             }
 
-            if (typeof triggerShootingStar === "function") {
+            if(typeof triggerShootingStar==="function"){
                 triggerShootingStar();
             }
 
-            heroSection?.classList.add('hidden');
-            mainContent?.classList.remove('hidden');
+            heroSection?.classList.add("hidden");
+            mainContent?.classList.remove("hidden");
 
-            if (typeof confetti === "function") {
+            if(typeof confetti==="function"){
+
                 confetti({
-                    particleCount: 80,
-                    spread: 60,
-                    origin: { y: 0.7 }
+                    particleCount:80,
+                    spread:70,
+                    origin:{y:0.7}
                 });
+
             }
+
         });
+
     }
 
     // =========================
-    // STEP 3: COUNTDOWN
+    // STEP 3
+    // COUNTDOWN
     // =========================
+
     const birthdayDate = new Date("September 1, 2026 00:00:00").getTime();
 
-    const countdown = setInterval(() => {
+    const countdown = setInterval(()=>{
 
-        const now = new Date().getTime();
+        const now = Date.now();
+
         const distance = birthdayDate - now;
 
-        if (distance < 0) {
+        if(distance<=0){
 
             clearInterval(countdown);
 
-            document.getElementById('timer')?.classList.add('hidden');
-            document.getElementById('birthday-celebration-text')?.classList.remove('hidden');
+            timer?.classList.add("hidden");
+            birthdayText?.classList.remove("hidden");
 
-            if (typeof confetti === "function") {
+            if(typeof confetti==="function"){
+
                 confetti({
-                    particleCount: 150,
-                    spread: 100
+                    particleCount:200,
+                    spread:120
                 });
+
             }
 
             return;
+
         }
 
-        document.getElementById('days').innerText =
-            String(Math.floor(distance / (1000 * 60 * 60 * 24))).padStart(2, '0');
+        days.textContent = String(Math.floor(distance/(1000*60*60*24))).padStart(2,"0");
 
-        document.getElementById('hours').innerText =
-            String(Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
+        hours.textContent = String(
+            Math.floor(
+                (distance%(1000*60*60*24))
+                /(1000*60*60)
+            )
+        ).padStart(2,"0");
 
-        document.getElementById('mins').innerText =
-            String(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
+        mins.textContent = String(
+            Math.floor(
+                (distance%(1000*60*60))
+                /(1000*60)
+            )
+        ).padStart(2,"0");
 
-        document.getElementById('secs').innerText =
-            String(Math.floor((distance % (1000 * 60)) / 1000)).padStart(2, '0');
+        secs.textContent = String(
+            Math.floor(
+                (distance%(1000*60))
+                /1000
+            )
+        ).padStart(2,"0");
 
-    }, 1000);
-
+    },1000);
     // =========================
-    // STEP 4: LETTER
+    // STEP 4
+    // LETTER
     // =========================
+
     const letterText = `
-**Gửi Nhi – cô gái bước sang tuổi 19.**
+Gửi Nhi – cô gái bước sang tuổi 19.
 
 Chúc mừng sinh nhật em!
 
 Hôm nay em chính thức bước sang tuổi 19 – độ tuổi đẹp nhất của thanh xuân, nơi những ước mơ còn dang dở và cả một bầu trời tương lai đang rộng mở phía trước.
 
-Từ tận đáy lòng, anh chỉ mong em luôn mạnh khỏe, bình an và mãi giữ được nụ cười trong trẻo như bây giờ. Cuộc sống sẽ có những ngày nắng đẹp, cũng sẽ có những lúc giông bão, nhưng anh hy vọng em sẽ luôn đủ mạnh mẽ để vượt qua tất cả và đủ dịu dàng để yêu thương chính mình.
+Từ tận đáy lòng, anh chỉ mong em luôn mạnh khỏe, bình an và mãi giữ được nụ cười trong trẻo như bây giờ.
 
-Cảm ơn em vì đã xuất hiện, để thanh xuân của ai đó có thêm một người đáng nhớ. Dù sau này mỗi người có đi trên một con đường riêng, anh vẫn mong em sẽ gặp được những điều tốt đẹp nhất, gặp đúng người biết trân trọng em và sống một cuộc đời thật hạnh phúc.
+Cuộc sống sẽ có những ngày nắng đẹp, cũng sẽ có những lúc giông bão, nhưng anh hy vọng em sẽ luôn đủ mạnh mẽ để vượt qua tất cả và đủ dịu dàng để yêu thương chính mình.
 
-Tuổi 19 chỉ đến một lần trong đời. Hãy sống hết mình, cười thật nhiều, theo đuổi những điều em yêu thích và đừng bao giờ từ bỏ ước mơ của mình.
+Cảm ơn em vì đã xuất hiện.
 
-**Chúc mừng sinh nhật tuổi 19, cô gái nhỏ nhắn đáng yêu!**
-Mong rằng mỗi ngọn nến em thổi hôm nay sẽ mang theo một điều ước thành hiện thực và bình yên và hạnh phúc hơn tất cả những gì em từng mong đợi.
+Để thanh xuân của ai đó có thêm một người đáng nhớ.
 
-**Sinh nhật vui vẻ nhé, Trương Tuyết Nhi!** 🎂🎉💙 
+Dù sau này mỗi người có đi trên một con đường riêng, anh vẫn mong em sẽ gặp được những điều tốt đẹp nhất.
+
+Gặp đúng người biết trân trọng em.
+
+Và sống một cuộc đời thật hạnh phúc.
+
+Tuổi 19 chỉ đến một lần trong đời.
+
+Hãy sống hết mình.
+
+Cười thật nhiều.
+
+Theo đuổi những điều em yêu thích.
+
+Đừng bao giờ từ bỏ ước mơ của mình.
+
+❤️ Chúc mừng sinh nhật tuổi 19 ❤️
+
+Mong rằng mỗi ngọn nến em thổi hôm nay sẽ mang theo một điều ước thành hiện thực.
+
+Sinh nhật vui vẻ nhé!
+
+🎂 Trương Tuyết Nhi 🎂
 `;
 
+    const openEnvelopeBtn = document.getElementById("open-envelope-btn");
+    const letterContent = document.getElementById("letter-content");
+    const typedText = document.getElementById("typed-text");
 
-    const openEnvelopeBtn = document.getElementById('open-envelope-btn');
-    const letterContent = document.getElementById('letter-content');
-    const typedText = document.getElementById('typed-text');
+    let typingIndex = 0;
+    let typingRunning = false;
 
-    let index = 0;
+    function typeWriter(){
 
-    if (openEnvelopeBtn) {
+        if(!typedText) return;
 
-        openEnvelopeBtn.addEventListener('click', () => {
+        if(typingIndex >= letterText.length){
+            typingRunning = false;
+            return;
+        }
 
-            openEnvelopeBtn.classList.add('hidden');
-            letterContent?.classList.remove('hidden');
+        const char = letterText.charAt(typingIndex);
 
-            function typeWriter() {
+        typedText.innerHTML +=
+            char === "\n"
+                ? "<br>"
+                : char;
 
-                if (index < letterText.length) {
+        typingIndex++;
 
-                    typedText.innerHTML +=
-                        letterText.charAt(index) === "\n"
-                            ? "<br>"
-                            : letterText.charAt(index);
+        setTimeout(typeWriter,35);
 
-                    index++;
+    }
 
-                    setTimeout(typeWriter, 40);
-                }
-            }
+    if(openEnvelopeBtn){
+
+        openEnvelopeBtn.addEventListener("click",()=>{
+
+            if(typingRunning) return;
+
+            typingRunning = true;
+
+            openEnvelopeBtn.classList.add("hidden");
+
+            letterContent?.classList.remove("hidden");
+
+            typedText.innerHTML="";
+
+            typingIndex=0;
 
             typeWriter();
 
         });
 
     }
+        // =========================
+    // STEP 5
+    // BIRTHDAY CAKE
+    // =========================
 
-    // =========================
-    // STEP 5: CAKE
-    // =========================
-    const blowBtn = document.getElementById('blow-btn');
-    const flame = document.getElementById('candle-flame');
+    const blowBtn = document.getElementById("blow-btn");
+    const flame = document.getElementById("candle-flame");
 
     if (blowBtn) {
 
-        blowBtn.addEventListener('click', () => {
+        blowBtn.addEventListener("click", () => {
 
             if (flame) {
                 flame.style.display = "none";
@@ -167,131 +246,383 @@ Mong rằng mỗi ngọn nến em thổi hôm nay sẽ mang theo một điều �
             if (typeof confetti === "function") {
 
                 confetti({
-                    particleCount: 120,
-                    spread: 80
+                    particleCount: 150,
+                    spread: 100,
+                    origin: {
+                        y: 0.7
+                    }
                 });
 
             }
 
-            alert("🕯 Chúc điều ước của em sẽ thành hiện thực!");
+            setTimeout(() => {
+
+                alert("🕯 Chúc điều ước của em sẽ thành hiện thực ❤️");
+
+            }, 300);
 
         });
 
     }
 
     // =========================
-    // STEP 6: GIFT BOX
+    // STEP 6
+    // GIFT BOX
     // =========================
-    const giftBox = document.getElementById('gift-box');
-    const giftMessage = document.getElementById('gift-message');
+
+    const giftBox = document.getElementById("gift-box");
+    const giftMessage = document.getElementById("gift-message");
 
     if (giftBox) {
 
-    giftBox.addEventListener('click', () => {
+        giftBox.addEventListener("click", () => {
 
-    giftBox.classList.add('hidden');
-    giftMessage?.classList.remove('hidden');
+            giftBox.classList.add("hidden");
 
-    // Hiệu ứng trái tim
-    for (let i = 0; i < 25; i++) {
+            giftMessage?.classList.remove("hidden");
 
-        setTimeout(() => {
+            // =====================
+            // Floating Hearts
+            // =====================
 
-            const heart = document.createElement("div");
+            for (let i = 0; i < 30; i++) {
 
-            heart.className = "floating-heart";
-            heart.innerHTML = "❤️";
-            heart.style.left = Math.random() * 100 + "vw";
-            heart.style.bottom = "0";
+                setTimeout(() => {
 
-            document.body.appendChild(heart);
+                    const heart = document.createElement("div");
 
-            setTimeout(() => {
-                heart.remove();
-            }, 4000);
+                    heart.className = "floating-heart";
 
-        }, i * 150);
+                    heart.innerHTML = ["❤️","💖","💕","💗","💝"][
+                        Math.floor(Math.random()*5)
+                    ];
+
+                    heart.style.left = Math.random()*100 + "vw";
+
+                    heart.style.fontSize =
+                        (18 + Math.random()*20) + "px";
+
+                    heart.style.bottom = "-20px";
+
+                    document.body.appendChild(heart);
+
+                    setTimeout(()=>{
+
+                        heart.remove();
+
+                    },4000);
+
+                },i*120);
+
+            }
+
+            // =====================
+            // Confetti
+            // =====================
+
+            if(typeof confetti==="function"){
+
+                confetti({
+
+                    particleCount:180,
+
+                    spread:120
+
+                });
+
+            }
+
+            // =====================
+            // Open Gift Link
+            // =====================
+
+            setTimeout(()=>{
+
+                window.open(
+
+                    "https://cinelove.me/s/80ebc615-6e06-4034-a0df-f5ea96f46a10",
+
+                    "_blank"
+
+                );
+
+            },2500);
+
+        });
 
     }
-
-    // Mở liên kết sau 2 giây
-    setTimeout(() => {
-        window.open(
-            "https://cinelove.me/s/80ebc615-6e06-4034-a0df-f5ea96f46a10",
-            "_blank"
-        );
-    }, 2000);
-
-});
-
-    }
+        // =========================
+    // STEP 7
+    // MAKE A WISH
     // =========================
-    // STEP 7: ENDING
-    // =========================
-    const wishBtn = document.getElementById('wish-btn');
-    const endingOverlay = document.getElementById('ending-overlay');
+
+    const wishBtn = document.getElementById("wish-btn");
+    const endingOverlay = document.getElementById("ending-overlay");
+
+    const endingText1 = document.getElementById("ending-text-1");
+    const endingText2 = document.getElementById("ending-text-2");
+    const endingText3 = document.getElementById("ending-text-3");
 
     if (wishBtn) {
 
-        wishBtn.addEventListener('click', () => {
+        wishBtn.addEventListener("click", () => {
 
+            // Đổi nhạc kết thúc
             if (typeof transitionToEndingMusic === "function") {
                 transitionToEndingMusic();
             }
 
-            for (let i = 0; i < 5; i++) {
+            // Bắn sao
+            if (typeof triggerShootingStar === "function") {
 
-                if (typeof triggerShootingStar === "function") {
+                for (let i = 0; i < 8; i++) {
 
-                    setTimeout(triggerShootingStar, i * 300);
+                    setTimeout(() => {
+
+                        triggerShootingStar();
+
+                    }, i * 250);
 
                 }
 
             }
 
-            setTimeout(() => {
+            // Hiệu ứng confetti mở đầu
+            if (typeof confetti === "function") {
 
-                endingOverlay?.classList.remove('hidden');
+                confetti({
 
-                document.getElementById('ending-text-1').innerText =
-                    "Có lẽ món quà đẹp nhất không phải là những gì anh có thể tặng...";
+                    particleCount: 250,
 
-                setTimeout(() => {
+                    spread: 180,
 
-                    document.getElementById('ending-text-2').innerText =
-                        "Mà là được nhìn thấy em mỉm cười trong ngày đặc biệt này.";
-
-                }, 3500);
-
-                setTimeout(() => {
-
-                    document.getElementById('ending-text-3').innerText =
-                        "Chúc mừng sinh nhật tuổi 19 ❤️";
-
-                    if (typeof confetti === "function") {
-
-                        setInterval(() => {
-
-                            confetti({
-                                particleCount: 50,
-                                spread: 360,
-                                startVelocity: 30,
-                                origin: {
-                                    x: Math.random(),
-                                    y: Math.random() - 0.2
-                                }
-                            });
-
-                        }, 1500);
-
+                    origin: {
+                        y: 0.6
                     }
 
-                }, 7000);
+                });
 
-            }, 1500);
+            }
+
+            // Hiện overlay
+
+            setTimeout(() => {
+
+                endingOverlay?.classList.remove("hidden");
+
+                if (endingText1)
+                    endingText1.innerHTML =
+                        "Có lẽ món quà đẹp nhất không phải là những gì anh có thể tặng...";
+
+            }, 1200);
+
+            // Câu 2
+
+            setTimeout(() => {
+
+                if (endingText2)
+                    endingText2.innerHTML =
+                        "Mà là được nhìn thấy em mỉm cười trong ngày đặc biệt này ❤️";
+
+            }, 4500);
+
+            // Câu 3
+
+            setTimeout(() => {
+
+                if (endingText3)
+                    endingText3.innerHTML =
+                        "🎂 Happy Birthday Trương Tuyết Nhi 🎂";
+
+            }, 8000);
+
+            // Pháo hoa liên tục
+
+            if (typeof confetti === "function") {
+
+                const interval = setInterval(() => {
+
+                    confetti({
+
+                        particleCount: 35,
+
+                        spread: 360,
+
+                        startVelocity: 35,
+
+                        origin: {
+
+                            x: Math.random(),
+
+                            y: Math.random() - 0.2
+
+                        }
+
+                    });
+
+                }, 1500);
+
+                // Sau 30 giây dừng
+
+                setTimeout(() => {
+
+                    clearInterval(interval);
+
+                }, 30000);
+
+            }
 
         });
 
     }
 
 });
+    // =========================
+    // STEP 8
+    // GALLERY LIGHTBOX
+    // =========================
+
+    const galleryImages = document.querySelectorAll(".gallery-img");
+
+    galleryImages.forEach(img => {
+
+        img.addEventListener("click", () => {
+
+            const overlay = document.createElement("div");
+
+            overlay.style.position = "fixed";
+            overlay.style.left = "0";
+            overlay.style.top = "0";
+            overlay.style.width = "100%";
+            overlay.style.height = "100%";
+            overlay.style.background = "rgba(0,0,0,.9)";
+            overlay.style.display = "flex";
+            overlay.style.justifyContent = "center";
+            overlay.style.alignItems = "center";
+            overlay.style.zIndex = "99999";
+            overlay.style.cursor = "zoom-out";
+
+            const image = document.createElement("img");
+
+            image.src = img.src;
+            image.style.maxWidth = "90%";
+            image.style.maxHeight = "90%";
+            image.style.borderRadius = "15px";
+            image.style.boxShadow = "0 0 30px rgba(255,255,255,.4)";
+
+            overlay.appendChild(image);
+
+            overlay.addEventListener("click", () => {
+
+                overlay.remove();
+
+            });
+
+            document.body.appendChild(overlay);
+
+        });
+
+    });
+
+    // =========================
+    // STEP 9
+    // AUTO SHOOTING STAR
+    // =========================
+
+    if (typeof triggerShootingStar === "function") {
+
+        setInterval(() => {
+
+            triggerShootingStar();
+
+        }, 12000);
+
+    }
+
+    // =========================
+    // STEP 10
+    // SECTION FADE IN
+    // =========================
+
+    const sections = document.querySelectorAll(".section");
+
+    const observer = new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.animate([
+                    {
+                        opacity: 0,
+                        transform: "translateY(60px)"
+                    },
+                    {
+                        opacity: 1,
+                        transform: "translateY(0)"
+                    }
+                ], {
+
+                    duration: 900,
+                    fill: "forwards"
+
+                });
+
+            }
+
+        });
+
+    }, {
+
+        threshold: .2
+
+    });
+
+    sections.forEach(section => {
+
+        observer.observe(section);
+
+    });
+
+    // =========================
+    // STEP 11
+    // PRELOAD IMAGES
+    // =========================
+
+    const preloadImages = [
+
+        "images/baby.jpg",
+        "images/now.jpg",
+        "images/photo1.jpg",
+        "images/photo2.jpg",
+        "images/photo3.jpg",
+        "images/photo4.jpg",
+        "images/photo5.jpg",
+        "images/photo6.jpg"
+
+    ];
+
+    preloadImages.forEach(src => {
+
+        const img = new Image();
+
+        img.src = src;
+
+    });
+
+    // =========================
+    // STEP 12
+    // PRELOAD MUSIC
+    // =========================
+
+    const bgMusic = document.getElementById("bg-music");
+    const endMusic = document.getElementById("end-music");
+
+    if (bgMusic) bgMusic.load();
+    if (endMusic) endMusic.load();
+
+    console.log(
+        "%c🎂 Happy Birthday Website Loaded Successfully ❤️",
+        "color:#ff4b72;font-size:18px;font-weight:bold;"
+    );
+
