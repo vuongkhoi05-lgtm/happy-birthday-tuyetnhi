@@ -18,28 +18,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const mins = document.getElementById("mins");
     const secs = document.getElementById("secs");
 
-    // =========================
-    // STEP 1
-    // LOADING
-    // =========================
-
-    setTimeout(() => {
-
-        if (!loadingScreen) return;
-
-        loadingScreen.style.opacity = "0";
-
-        setTimeout(() => {
-
-            loadingScreen.classList.add("hidden");
-
-            if (heroSection) {
-                heroSection.classList.remove("hidden");
-            }
-
-        },1000);
-
-    },6000);
 
     // =========================
     // STEP 2
